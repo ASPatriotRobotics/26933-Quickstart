@@ -81,8 +81,8 @@ public class BioBuzzAuton1 extends LinearOpMode {
 
     private double          headingError  = 0;
 
-    public final int LAUNCHER_TARGET_VELOCITY = 1250;
-    public final int LAUNCHER_MIN_VELOCITY = 1200;
+    public final int LAUNCHER_TARGET_VELOCITY = 1150;
+    public final int LAUNCHER_MIN_VELOCITY = 1100;
 
     // These variable are declared here (as class members) so they can be updated in various methods,
     // but still be displayed by sendTelemetry()
@@ -184,19 +184,17 @@ public class BioBuzzAuton1 extends LinearOpMode {
         // Notes:   Reverse movement is obtained by setting a negative distance (not speed)
         //          holdHeading() is used after turns to let the heading stabilize
         //          Add a sleep(2000) after any step to keep the telemetry data visible for review
-        intake.setPower(1.0);
-        sleep(500);
-        intake.setPower(0.0);
         driveStraight(DRIVE_SPEED, 48.0, 0.0);
         sleep(500);
         turnToHeading(TURN_SPEED, -90.0);               // Turn  CW to -45 Degrees
         holdHeading(TURN_SPEED, -90.0, 0.5);
         driveStraight(DRIVE_SPEED, 8.0, -90.0);
-        launcher.setVelocity(1150);
-        intake.setPower(1.0);
-        sleep(4000);
-        windmillServo.setPower(-1.0);
-        sleep(4000);
+        launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+        if (launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
+            windmillServo.setPower(1);
+            intakePower += 0.5;
+        } else {
+        sleep(8000);
         windmillServo.setPower(0);
         launcher.setVelocity(0);
         windmillServo.setPower(0);
@@ -211,6 +209,7 @@ public class BioBuzzAuton1 extends LinearOpMode {
         telemetry.addData("Path", "Complete");
         telemetry.update();
         sleep(1000);  // Pause to display last telemetry message.
+        }
     }
 
     /*
