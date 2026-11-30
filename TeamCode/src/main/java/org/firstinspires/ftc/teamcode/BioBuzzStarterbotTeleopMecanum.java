@@ -91,7 +91,7 @@ public class BioBuzzStarterbotTeleopMecanum extends OpMode {
     double intakePower;
 
     /*
-     * Code to run ONCE when the driver hits INIT
+     * Code to run ONCE when the driver hits IN
      */
     @Override
     public void init() {
