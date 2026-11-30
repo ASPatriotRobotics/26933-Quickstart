@@ -187,7 +187,7 @@ public class BioBuzzAuton1 extends LinearOpMode {
         intake.setPower(1.0);
         sleep(500);
         intake.setPower(0.0);
-        driveStraight(DRIVE_SPEED, 54.0, 0.0);
+        driveStraight(DRIVE_SPEED, 48.0, 0.0);
         sleep(500);
         turnToHeading(TURN_SPEED, -90.0);               // Turn  CW to -45 Degrees
         holdHeading(TURN_SPEED, -90.0, 0.5);
@@ -205,7 +205,7 @@ public class BioBuzzAuton1 extends LinearOpMode {
         turnToHeading(TURN_SPEED, -180);
         driveStraight(DRIVE_SPEED, 40.0, -180.0);
         turnToHeading(TURN_SPEED, 90.0);
-        driveStraight(DRIVE_SPEED, 72.0, 90.0);
+        driveStraight(DRIVE_SPEED, 64.0, 90.0);
         turnToHeading(TURN_SPEED, -180);
         driveStraight(DRIVE_SPEED, 12.0, 90.0);
         telemetry.addData("Path", "Complete");
