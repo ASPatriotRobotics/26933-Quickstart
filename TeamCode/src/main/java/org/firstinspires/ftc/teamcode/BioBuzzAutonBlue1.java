@@ -110,7 +110,7 @@ public class BioBuzzAutonBlue1 extends LinearOpMode {
 
     // These constants define the desired driving/control characteristics
     // They can/should be tweaked to suit the specific robot drive train.
-    static final double     DRIVE_SPEED             = 0.4;     // Max driving speed for better distance accuracy.
+    static final double     DRIVE_SPEED             = 0.6;     // Max driving speed for better distance accuracy.
     static final double     TURN_SPEED              = 0.2;     // Max turn speed to limit turn rate.
     static final double     HEADING_THRESHOLD       = 2.0 ;    // How close must the heading get to the target before moving to next step.
     // Requiring more accuracy (a smaller number) will often make the turn take longer to get into the final position.
@@ -193,8 +193,8 @@ public class BioBuzzAutonBlue1 extends LinearOpMode {
         holdHeading(TURN_SPEED, -90.0, 0.5);
         driveStraight(DRIVE_SPEED, 8.0, -90.0);
         launcher.setVelocity(1175);
-        intake.setPower(1.0);
-        sleep(4000);
+        intake.setPower(0.5);
+        sleep(7000);
         windmillServo.setPower(-1.0);
         sleep(4000);
         launcher.setVelocity(0);
