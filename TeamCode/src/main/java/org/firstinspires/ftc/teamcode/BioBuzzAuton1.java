@@ -204,8 +204,8 @@ public class BioBuzzAuton1 extends LinearOpMode {
         turnToHeading(TURN_SPEED, 90.0);
         driveStraight(DRIVE_SPEED, 64.0, 90.0);
         turnToHeading(TURN_SPEED, -180);
-        driveStraight(DRIVE_SPEED, 20.0, 90.0);
-        driveStraight(DRIVE_SPEED, -2.0, 90.0);
+        driveStraight(DRIVE_SPEED, 20.0, -180.0);
+        driveStraight(DRIVE_SPEED, -2.0, -180.0);
         telemetry.addData("Path", "Complete");
         telemetry.update();
         sleep(1000);  // Pause to display last telemetry message.
